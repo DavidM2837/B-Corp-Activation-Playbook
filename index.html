@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>People21 · B Corp Activation Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BRAND TOKENS - People21 brand green sampled from the logo
+   ============================================================ */
+:root{
+  --paper:#f6f2ea; --paper-2:#efe8db; --card:#fffdf8;
+  --ink:#1c2a25; --ink-soft:#4d5b53; --ink-faint:#7c8880;
+  --primary:#05372b; --primary-2:#0e4d3a; --accent:#c0763a; --accent-soft:#ecd9c2;
+  --sage:#6f8b7a; --line:#ddd3c1; --line-soft:#ebe3d4;
+  --st-none:#b3a994; --st-no:#bb5640; --st-partly:#cf9a3a; --st-yes:#3f7d5c;
+  --hi:#bb5640; --med:#cf9a3a; --lo:#6f8b7a;
+  --shadow:0 1px 2px rgba(5,55,43,.05),0 10px 30px rgba(5,55,43,.08);
+  --shadow-sm:0 1px 2px rgba(5,55,43,.06); --radius:14px; --sidebar-w:288px;
+  --fd:"Fraunces",Georgia,serif; --fb:"Hanken Grotesk",-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 16% 10%,rgba(192,118,58,.045),transparent 42%),radial-gradient(circle at 88% -2%,rgba(5,55,43,.07),transparent 40%);}
+
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--primary);color:#e7ece8;display:flex;flex-direction:column;padding:26px 0 16px;z-index:40;border-right:1px solid rgba(0,0,0,.15)}
+.brand{padding:0 26px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand img.logo{width:150px;height:auto;display:block;margin-bottom:16px}
+.brand .ptitle{font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.15;color:#fff}
+.brand .ptitle span{color:var(--accent)}
+.brand .sub{font-size:12.5px;color:#aebeb5;margin-top:8px;line-height:1.45}
+.nav{flex:1;overflow-y:auto;padding:16px 14px 8px}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#cdd8d2;text-decoration:none;font-size:14.5px;font-weight:500;transition:.15s;margin-bottom:2px}
+.nav a .ix{font-family:var(--fd);font-size:12px;color:#8fa79a;width:18px;text-align:center}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.active{background:rgba(255,255,255,.12);color:#fff}
+.nav a.active .ix{color:var(--accent)}
+.sidebar-foot{padding:14px 26px 4px;font-size:11px;color:#7f968b;line-height:1.5;border-top:1px solid rgba(255,255,255,.08)}
+
+.main{margin-left:var(--sidebar-w)}
+.wrap{max-width:940px;margin:0 auto;padding:0 40px}
+section{padding:74px 0 18px;scroll-margin-top:20px}
+section:last-of-type{padding-bottom:120px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--accent)}
+h2.sec{font-family:var(--fd);font-weight:600;font-size:34px;line-height:1.1;color:var(--primary);letter-spacing:-.01em}
+h3{font-family:var(--fd);font-weight:600;font-size:21px;color:var(--primary);margin:30px 0 10px;line-height:1.2}
+p{color:var(--ink-soft);margin:12px 0;font-size:15.5px}
+p.lead{font-size:18px;color:var(--ink);line-height:1.55}
+strong{color:var(--ink);font-weight:700}
+a.inline{color:var(--primary-2);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+.hero{padding:92px 0 30px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero .eyebrow{margin-bottom:18px}
+.hero h1{font-family:var(--fd);font-weight:600;font-size:clamp(38px,6vw,60px);line-height:1.02;color:var(--primary);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{max-width:660px;margin-top:22px}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 20px;box-shadow:var(--shadow-sm);min-width:120px}
+.stat .n{font-family:var(--fd);font-weight:600;font-size:25px;color:var(--primary)}
+.stat .l{font-size:12px;color:var(--ink-faint);margin-top:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin:16px 0}
+.callout{background:linear-gradient(180deg,rgba(5,55,43,.045),rgba(5,55,43,.02));border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;margin:20px 0}
+.callout .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.callout p{margin:6px 0;color:var(--ink)} .callout p:first-of-type{margin-top:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+.mini .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mini h4{margin-top:7px;font-family:var(--fd);font-size:16px;font-weight:600;color:var(--primary)}
+.mini p{font-size:13.5px;margin:7px 0 0}
+.steps{counter-reset:step;list-style:none;margin:18px 0}
+.steps li{counter-increment:step;position:relative;padding:13px 0 13px 50px;border-bottom:1px solid var(--line-soft)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(step);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--fd);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.steps li span{color:var(--ink-soft);font-size:14.5px} .steps li b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0;font-size:13px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.swatch{width:13px;height:13px;border-radius:4px;display:inline-block}
+.src{font-size:11.5px;color:var(--ink-faint);font-style:italic;margin-top:6px}
+.readorder{list-style:none;margin:8px 0 0}
+.readorder li{position:relative;padding:8px 0 8px 32px;font-size:14.5px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft)}
+.readorder li:last-child{border-bottom:none}
+.readorder li b{color:var(--primary)}
+.readorder li .num{position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--fd);font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center}
+
+.statusbtns{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+.sbtn{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:7px;border:1.5px solid var(--line);background:#fff;color:var(--ink-faint);cursor:pointer;transition:.12s;font-family:var(--fb);white-space:nowrap}
+.sbtn:hover{border-color:var(--ink-faint)}
+.sbtn[data-on="true"]{color:#fff;border-color:transparent}
+.sbtn.s-no[data-on="true"]{background:var(--st-no)}
+.sbtn.s-partly[data-on="true"]{background:var(--st-partly)}
+.sbtn.s-yes[data-on="true"]{background:var(--st-yes)}
+
+.progress-summary{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--primary);color:#fff;border-radius:14px;padding:20px 26px;margin:18px 0 24px}
+.progress-summary .big{font-family:var(--fd);font-weight:600;font-size:40px;line-height:1}
+.progress-summary .lbl{font-size:13px;color:#aec3b8}
+.progress-summary .bar-wrap{flex:1;min-width:200px}
+.bar{height:9px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .5s}
+
+.cat{margin:24px 0}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cat-head h3{margin:0;font-size:18px}
+.cat-head .score{font-size:12.5px;color:var(--ink-faint);font-weight:600;white-space:nowrap}
+.cat-bar{height:6px;border-radius:5px;background:var(--line-soft);overflow:hidden;margin:8px 0 4px}
+.cat-bar>i{display:block;height:100%;background:var(--sage);width:0;transition:width .4s}
+.check{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:11px 0;box-shadow:var(--shadow-sm)}
+.check .top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.check .ttl{font-weight:700;color:var(--ink);font-size:15px;flex:1;min-width:200px}
+.check .more{font-size:12.5px;color:var(--primary-2);cursor:pointer;margin-top:10px;display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.check .more::after{content:"  ↗"}
+
+.modal-scrim{position:fixed;inset:0;background:rgba(5,30,22,.6);backdrop-filter:blur(2px);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:48px 20px;overflow-y:auto}
+.modal-scrim.show{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:680px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden;animation:pop .2s ease}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.modal .mhead{background:var(--primary);color:#fff;padding:20px 26px;position:relative}
+.modal .mhead .cat-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft);font-weight:700}
+.modal .mhead h3{color:#fff;margin:6px 0 0;font-size:20px}
+.modal .mclose{position:absolute;top:16px;right:18px;background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer;line-height:1}
+.modal .mbody{padding:8px 26px 24px}
+.mblock{padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.mblock:last-child{border-bottom:none}
+.mblock b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.mblock p,.mblock li{font-size:14px;color:var(--ink-soft);margin:3px 0}
+.mblock ul{margin:0;padding-left:18px}
+.mblock.enough{background:rgba(63,125,92,.06);border-radius:10px;padding:14px 16px;border-bottom:none;margin-top:6px}
+.mblock.enough b{color:var(--st-yes)}
+.mblock.next{background:rgba(192,118,58,.07);border-radius:10px;padding:14px 16px;border-bottom:none;margin-top:10px}
+.mblock.next b{color:var(--accent)}
+
+.timeline{position:relative;margin:26px 0 10px}
+.timeline::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.phase{position:relative;padding:0 0 16px 58px}
+.phase .node{position:absolute;left:9px;top:0;width:26px;height:26px;border-radius:50%;background:var(--card);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:12px;font-weight:700;color:var(--accent)}
+.phase.p0 .node{background:var(--accent);color:#fff}
+.phasecard{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:6px}
+.phasecard .ph-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}
+.phasecard .ph-head .when{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.phasecard .ph-head h4{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--primary);margin:2px 0 0}
+.phasecard .ph-head .tc{font-size:12px;color:var(--ink-faint);text-align:right;white-space:nowrap}
+.phasecard .ph-head .chev{color:var(--ink-faint);transition:transform .2s}
+.phasecard.open .ph-head .chev{transform:rotate(180deg)}
+.phasecard .ph-body{display:none;padding:0 18px 18px}
+.phasecard.open .ph-body{display:block}
+.phasecard .ph-body ul{list-style:none;margin:6px 0}
+.phasecard .ph-body ul li{position:relative;padding:4px 0 4px 18px;font-size:14px;color:var(--ink-soft)}
+.phasecard .ph-body ul li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:2px;background:var(--sage)}
+.phasecard .ph-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}
+.phasecard .ph-meta .m b{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+.phasecard .ph-meta .m span{font-size:13.5px;color:var(--ink-soft)}
+.phasecard .risk{margin-top:10px;font-size:13px;color:var(--st-no);background:rgba(187,86,64,.07);border-radius:8px;padding:7px 12px}
+.tipbtn{margin-top:12px;font-size:12.5px;font-weight:600;color:var(--primary-2);background:rgba(5,55,43,.05);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-family:var(--fb)}
+.tipbtn::before{content:"💡  "}
+.tips{display:none;margin-top:10px;background:rgba(192,118,58,.06);border:1px dashed var(--accent-soft);border-radius:10px;padding:12px 16px}
+.tips.show{display:block}
+.tips b{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.tips ul{list-style:none;margin:0}
+.tips ul li{position:relative;padding:4px 0 4px 18px;font-size:13.5px;color:var(--ink-soft)}
+.tips ul li::before{content:"→";position:absolute;left:0;top:4px;color:var(--accent)}
+
+.dept{border:1px solid var(--line);border-radius:12px;margin:11px 0;background:var(--card);box-shadow:var(--shadow-sm);overflow:hidden}
+.dept-head{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none}
+.dept-head .ic{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:17px;flex:none}
+.dept-head .t{flex:1}
+.dept-head .t h4{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--primary);margin:0}
+.dept-head .t .role{font-size:12px;color:var(--ink-faint)}
+.urg{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:20px;color:#fff;white-space:nowrap}
+.urg.hi{background:var(--hi)} .urg.med{background:var(--med)} .urg.lo{background:var(--lo)}
+.dept-head .chev{color:var(--ink-faint);transition:transform .2s;margin-left:6px}
+.dept.open .dept-head .chev{transform:rotate(180deg)}
+.dept-body{display:none;padding:0 20px 20px}
+.dept.open .dept-body{display:block}
+.dept-body .topics{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.dept-body .topic{font-size:11px;background:var(--paper-2);color:var(--ink-soft);border-radius:20px;padding:4px 10px;font-weight:600}
+.dept-body .blk b{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:12px 0 5px}
+.dept-body .blk p{margin:0;font-size:14px}
+.dept-body ul{list-style:none;margin:4px 0 0}
+.dept-body ul li{position:relative;padding:3px 0 3px 18px;font-size:14px;color:var(--ink-soft)}
+.dept-body ul li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:2px;background:var(--sage)}
+.dept-body .row{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.fbtn{font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);cursor:pointer;font-family:var(--fb)}
+.fbtn.on{background:var(--primary);color:#fff;border-color:transparent}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0;box-shadow:var(--shadow-sm)}
+.ev .etop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ev h4{font-size:15px;color:var(--ink);margin:0;flex:1;min-width:200px}
+.ev .deptpill{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--primary-2);background:var(--accent-soft);border-radius:6px;padding:3px 8px}
+.ev .egrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:10px}
+.ev .erow b{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+.ev .erow span{color:var(--ink-soft);font-size:13.5px}
+.ev .where{font-size:12px;color:var(--ink-faint);margin-top:8px}
+.ev .statusbtns{margin-top:12px}
+
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0;box-shadow:var(--shadow-sm)}
+.pillar .phead{display:flex;align-items:flex-start;gap:14px}
+.pillar .pnum{font-family:var(--fd);font-weight:600;font-size:26px;color:var(--accent);line-height:1;flex:none;width:36px}
+.pillar .phead h4{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--primary);margin:0}
+.pillar .prat{font-size:14px;color:var(--ink-soft);margin:8px 0 4px}
+.action{border-top:1px solid var(--line-soft);padding:12px 0 4px}
+.action .arow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.phasepill{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.phasepill.now{background:rgba(63,125,92,.14);color:var(--st-yes)}
+.phasepill.cert{background:rgba(192,118,58,.16);color:var(--accent)}
+.phasepill.ong{background:rgba(111,139,122,.18);color:var(--sage)}
+.action .atrig{flex:1;min-width:180px;text-align:left;background:none;border:none;font-family:var(--fb);font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
+.action .atrig .c{color:var(--ink-faint);transition:transform .2s}
+.action.open .atrig .c{transform:rotate(180deg)}
+.action .adetail{display:none;margin-top:10px;padding-left:2px}
+.action.open .adetail{display:block}
+.action .adetail .whatto{font-size:14px;color:var(--ink-soft);margin:0 0 10px}
+.action .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action .chip{border-radius:9px;padding:10px 12px;font-size:13px}
+.action .chip.out{background:rgba(5,55,43,.05)}
+.action .chip.dn{background:rgba(63,125,92,.08)}
+.action .chip .cl{font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:3px}
+.action .chip.out .cl{color:var(--primary-2)} .action .chip.dn .cl{color:var(--st-yes)}
+
+.raci{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.raci th{background:var(--primary);color:#fff;padding:10px 10px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;text-align:center}
+.raci th:first-child{text-align:left}
+.raci td{padding:10px;border-top:1px solid var(--line-soft);text-align:center;color:var(--ink-faint);font-weight:700;font-size:12px}
+.raci td:first-child{text-align:left;color:var(--ink);font-weight:600}
+.raci .R{color:var(--st-yes)} .raci .A{color:var(--accent)} .raci .C{color:var(--primary-2)} .raci .I{color:var(--ink-faint);font-weight:500}
+
+.resgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.rescard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.rescard h4{font-family:var(--fd);font-size:16px;font-weight:600;color:var(--primary);margin:0 0 8px}
+.rescard ul{list-style:none;margin:0;font-size:13.5px;color:var(--ink-soft)}
+.rescard ul li{position:relative;padding:4px 0 4px 16px}
+.rescard ul li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:2px;background:var(--sage)}
+.rescard ul li b{color:var(--ink)}
+
+.menu-btn{display:none}
+@media(max-width:980px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s;width:266px}
+  .sidebar.show{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-btn{display:flex;position:fixed;top:14px;left:14px;z-index:50;background:var(--primary);color:#fff;border:none;border-radius:10px;width:46px;height:46px;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+  .wrap{padding:0 20px}
+  .hero{padding-top:74px}
+  .grid-2,.grid-3,.dept-body .row,.action .chips,.ev .egrid,.phasecard .ph-meta,.resgrid{grid-template-columns:1fr}
+  .raci{display:block;overflow-x:auto;white-space:nowrap}
+}
+.scrim{display:none}
+@media(max-width:980px){.scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:35}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <img class="logo" src="data:image/png;base64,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" alt="People21">
+    <div class="ptitle">B Corp <span>Activation</span> Playbook</div>
+    <div class="sub">A working guide from ambition to certified, for the project owner, leadership and department owners.</div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#start"><span class="ix">00</span>Start</a>
+    <a href="#readiness"><span class="ix">01</span>Readiness diagnostic</a>
+    <a href="#roadmap"><span class="ix">02</span>Roadmap and resources</a>
+    <a href="#workstreams"><span class="ix">03</span>Department workstreams</a>
+    <a href="#evidence"><span class="ix">04</span>Evidence hub</a>
+    <a href="#brand"><span class="ix">05</span>Brand activation</a>
+    <a href="#dashboard"><span class="ix">06</span>Control dashboard</a>
+  </nav>
+  <div class="sidebar-foot">Built on three rounds of research and desk research, aligned with B Lab Standards V2.</div>
+</aside>
+
+<main class="main">
+
+<!-- ===== START ===== -->
+<section id="start" class="hero">
+  <div class="wrap">
+    <div class="eyebrow">High-fidelity prototype · final deliverable</div>
+    <h1>From the ambition to certify, to a&nbsp;<em>plan People21 can actually run.</em></h1>
+    <p class="lead">B Corp is not a logo People21 earns. It is a signal that only holds value when there is real substance behind it: evidence, ownership, documentation and credible communication. This playbook helps People21 build that substance first, then activate it, on a realistic path toward certification.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">V2</div><div class="l">B Lab standard (2025)</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Impact Topics to meet</div></div>
+      <div class="stat"><div class="n">12&ndash;24</div><div class="l">months, realistic</div></div>
+      <div class="stat"><div class="n">24</div><div class="l">interviews behind it</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:38px">
+  <div class="wrap">
+    <h3>What this is, and how it works</h3>
+    <p>A working tool, not an explainer of B Corp. It is built for the people who will do the work: the <strong>B Corp project owner</strong> (the coordinator), the <strong>leadership sponsor</strong>, and the <strong>department owners</strong> who hold the evidence. Each section turns a research finding into something to do, and tracks where People21 stands.</p>
+    <div class="callout">
+      <div class="label">Read the playbook in this order</div>
+      <ul class="readorder">
+        <li><span class="num">1</span><b>Diagnostic.</b> Are the foundations in place before starting?</li>
+        <li><span class="num">2</span><b>Roadmap and resources.</b> The path to certification, and what it takes.</li>
+        <li><span class="num">3</span><b>Workstreams.</b> What each department owns.</li>
+        <li><span class="num">4</span><b>Evidence hub.</b> The proof to gather.</li>
+        <li><span class="num">5</span><b>Brand activation.</b> How to communicate it, only after certification.</li>
+        <li><span class="num">6</span><b>Dashboard.</b> Who owns what, and the cadence that keeps it moving.</li>
+      </ul>
+    </div>
+    <ol class="steps">
+      <li><b>Substance before signal.</b> <span>Sections 1 to 4 build the foundations and proof. Section 5 (communication) only activates at or after certification, never before.</span></li>
+      <li><b>Everything uses the same status language.</b> <span>Across the diagnostic, evidence hub and brand activation: not in place, partly, in place. Don't mark "in place" on intuition; apply the bar in each pop-up.</span></li>
+      <li><b>It is a living tool.</b> <span>Statuses are meant to be updated by the B team as work progresses, with one person owning the overview (see the dashboard).</span></li>
+    </ol>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--st-no)"></i> Not in place</span>
+      <span><i class="swatch" style="background:var(--st-partly)"></i> Partly in place</span>
+      <span><i class="swatch" style="background:var(--st-yes)"></i> In place</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== READINESS ===== -->
+<section id="readiness">
+  <div class="wrap">
+    <div class="eyebrow">01 · Phase 0, pre-readiness</div>
+    <h2 class="sec">Readiness diagnostic</h2>
+    <p class="lead">The B Corp Kickstart Diagnostic checks whether People21 has the foundations in place before entering the formal pathway. Tap any checkpoint to open the full detail: why it matters, what to gather, the exact bar for "in place," and the literal next step (who does it, what they do, what to save).</p>
+
+    <div class="callout">
+      <div class="label">Top 3 starting priorities, from Round 1</div>
+      <p><strong>1. Define the shared "why."</strong> Lock in a genuine reason, not a branding argument. Fewer than 10% of starters finish, mostly because the "why" was never strong enough.</p>
+      <p><strong>2. Name one coordinator (at least 4h/week) and a senior sponsor</strong>, confirmed in writing, before any other step.</p>
+      <p><strong>3. Build the business case before committing.</strong> If it isn't strong, don't start. It is too much work to run on vague intent.</p>
+    </div>
+
+    <div class="progress-summary">
+      <div><div class="big" id="rPct">0%</div><div class="lbl">foundations ready</div></div>
+      <div class="bar-wrap"><div class="bar"><i id="rBar"></i></div><div class="lbl" id="rCount" style="margin-top:8px">0 of 12 checkpoints in place</div></div>
+    </div>
+    <div id="readyRoot"></div>
+  </div>
+</section>
+
+<!-- ===== ROADMAP ===== -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow">02 · The path to certification</div>
+    <h2 class="sec">Roadmap and resources</h2>
+    <p class="lead">Aligned with B Lab Standards V2 (launched April 2025): the old 80-point B Impact Assessment is replaced by mandatory minimums across 7 Impact Topics plus a third-party audit. Phase 0 is this diagnostic; the formal pathway has six phases. Tap a phase to open what happens, who is involved, the time and cost, and practical guidance.</p>
+    <div class="callout">
+      <div class="label">Reading the timeline honestly</div>
+      <p>Realistic total: <strong>12 to 24 months</strong> for a Dutch SME first-time applicant. "End of 2027" is achievable on the <strong>fast track</strong> (about 12 to 18 months) if the diagnostic wraps quickly and capacity is protected; a more conservative path runs into <strong>2028</strong>. Dates are indicative, since verification timing also depends on B Lab Europe's 2026 queue.</p>
+    </div>
+    <div class="timeline" id="roadRoot"></div>
+
+    <h3 style="margin-top:34px">Resources and investment</h3>
+    <p>A realistic view of what certification asks of People21, in people, time and budget. This is the basis to expand in the strategy report; the figures below are sourced and dated.</p>
+    <div class="resgrid">
+      <div class="rescard"><h4>People and roles</h4><ul>
+        <li><b>Coordinator (the "beekeeper")</b>, about 4h/week, roughly 0.1 FTE across 12 to 18 months</li>
+        <li><b>Senior sponsor</b> at leadership level, 1 to 2h/month, to unlock cross-team asks</li>
+        <li><b>B team</b>, the 4 core people who lead the project day to day (the coordinator is one of them), drawing in colleagues across HR, Finance, Operations, Legal and Commercial as needed</li>
+        <li><b>Legal counsel and a notary</b> for the statute amendment in Phase 4</li>
+        <li><b>Peak load</b> during verification, roughly months 9 to 15</li>
+      </ul></div>
+      <div class="rescard"><h4>Time</h4><ul>
+        <li>Gathering and creating the documents for the assessment takes <b>about 100 hours on average</b> for an SME without existing ESG data software</li>
+        <li>The assessment itself takes <b>1 to 3 hours</b> to complete for a small company</li>
+        <li>Total elapsed time of <b>6 to 8 months</b> for SMEs through verification; 12 to 24 months end to end including preparation</li>
+      </ul></div>
+      <div class="rescard"><h4>Budget (Dutch SME, 2026)</h4><ul>
+        <li><b>B Lab submission fee</b>, one-time, tiered by revenue: 250 euros (revenue under 5M), 500 euros (5 to 50M), 750 euros (50 to 100M)</li>
+        <li><b>Year 0 audit fee</b>, by company size: about 1,500 to 5,500 euros for micro to medium. B Lab Europe is absorbing the Year 0 baseline audit for micro to medium companies during the 2026 transition; confirm whether this applies to first-time applicants</li>
+        <li><b>Annual certification fee</b>, by revenue band for mature markets including the Netherlands: from 2,000 euros up to 12,000 to 20,000 euros for larger revenue. Your exact band depends on scoping</li>
+        <li><b>Notary, statute amendment</b>: about 500 to 1,000 euros plus about 50 euros KvK registration; optional legal advisory 500 to 2,000 euros</li>
+        <li><b>Optional consultant</b> (B Leader or B Corp Way partner): varies widely; request quotes</li>
+      </ul></div>
+      <div class="rescard"><h4>Tools and external support</h4><ul>
+        <li><b>B Impact platform</b>, free to register and complete the assessment</li>
+        <li><b>A central evidence repository</b> (the evidence hub here), to keep proof in one place</li>
+        <li><b>HR, payroll and finance systems</b>, to pull worker, pay and spend data</li>
+        <li><b>Optional external support</b>: a B Lab Europe accredited consultant, and B Lab Europe's own training platform</li>
+      </ul></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card">
+        <h4 style="font-family:var(--fd);color:var(--primary);font-size:17px;margin-bottom:8px">Ballpark total</h4>
+        <p style="margin:0;font-size:13.5px">For a Dutch SME, first-time, 2026, excluding optional consultant:</p>
+        <ul style="list-style:none;margin:8px 0 0;font-size:13.5px;color:var(--ink-soft)">
+          <li>• B Lab fees year 1: roughly 2,500 to 7,000 euros, depending on size band and audit coverage</li>
+          <li>• Notary and registration: roughly 600 to 1,100 euros</li>
+          <li>• Internal time: about 100 to 300 hours (a loaded cost of roughly 5,000 to 15,000 euros)</li>
+          <li><strong>Add an optional consultant only if capacity or expertise is short</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="font-family:var(--fd);color:var(--primary);font-size:17px;margin-bottom:8px">Ask B Lab Europe early</h4>
+        <ul style="list-style:none;margin:0;font-size:13.5px;color:var(--ink-soft)">
+          <li>• How People21 is sized: revenue versus worker count</li>
+          <li>• Sector classification, which sub-requirements apply</li>
+          <li>• Entity scope, which People21 group entities are covered</li>
+          <li>• Timeline for SME first-time applicants in the 2026 queue</li>
+          <li>• Whether the Year 0 audit coverage applies to first-time applicants</li>
+          <li>• ECGT applicability, likely no, since People21 is B2B only</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:8px">
+      <div class="label">After certification, it is not a one-off</div>
+      <p>Under V2, continuous improvement is built in: escalating sub-requirements at <strong>Year 3</strong> and <strong>Year 5</strong>, recertification every <strong>3 years</strong>, and surveillance audits in between. Build the evidence hub and routines to last.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKSTREAMS ===== -->
+<section id="workstreams">
+  <div class="wrap">
+    <div class="eyebrow">03 · Who owns what</div>
+    <h2 class="sec">Department workstreams</h2>
+    <p class="lead">B Corp cannot run on one generic checklist. Each department holds different evidence and faces different gaps. Each workstream is mapped to the V2 Impact Topics it touches, with an urgency level, the likely gap, the first actions, and the evidence to gather. For a staffing agency, <strong>Fair Work carries the most weight.</strong></p>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--hi)"></i> High urgency, start now</span>
+      <span><i class="swatch" style="background:var(--med)"></i> Medium, Phase 3 to 4</span>
+      <span><i class="swatch" style="background:var(--lo)"></i> Lower, later or post-cert</span>
+    </div>
+    <div id="deptRoot"></div>
+  </div>
+</section>
+
+<!-- ===== EVIDENCE HUB ===== -->
+<section id="evidence">
+  <div class="wrap">
+    <div class="eyebrow">04 · The proof</div>
+    <h2 class="sec">Evidence hub</h2>
+    <p class="lead">The single place that holds the proof behind every claim. Each item names the exact bar for "enough," the concrete next step, and where it should live, so the work is specific rather than vague. Filter by department, then track status.</p>
+    <div class="filters" id="evFilters"></div>
+    <div id="evRoot"></div>
+    <p style="font-size:12.5px;color:var(--ink-faint)">Add items as the B team maps each function. The goal is that any answer in the assessment traces to stored, dated proof from the last 12 months.</p>
+  </div>
+</section>
+
+<!-- ===== BRAND ACTIVATION ===== -->
+<section id="brand">
+  <div class="wrap">
+    <div class="eyebrow">05 · Activate the signal, at or after certification</div>
+    <h2 class="sec">Brand activation</h2>
+    <p class="lead">How B Corp joins People21's employer brand, for internal HQ talent. Translated from Round 2 interviews with talent-acquisition and employer-branding experts. Actions marked <strong>Start now</strong> are groundwork; <strong>Once certified</strong> activate at or after certification; <strong>Ongoing</strong> sustain over time.</p>
+
+    <div class="grid-3">
+      <div class="mini"><div class="tag">Principle</div><h4>Proof, not headline</h4><p>Many candidates don't know what B Corp means. Never lead with the badge. Lead with what People21 does for its people, and use B Corp as verification.</p></div>
+      <div class="mini"><div class="tag">Decision logic</div><h4>Purpose sits on top</h4><p>Candidates weigh pay, flexibility, role and culture first. B Corp is the tie-breaker and credibility layer, the cherry on top of the cake.</p></div>
+      <div class="mini"><div class="tag">Translation</div><h4>Stories plus proof</h4><p>Credibility runs on human storytelling and concrete proof. Every claim should answer one question: what changed because of it?</p></div>
+    </div>
+
+    <div class="progress-summary" style="margin-top:22px">
+      <div><div class="big" id="bPct">0%</div><div class="lbl">activation readiness</div></div>
+      <div class="bar-wrap"><div class="bar"><i id="bBar"></i></div><div class="lbl" id="bCount" style="margin-top:8px">0 in place of 20 actions</div></div>
+    </div>
+    <div id="pillarRoot"></div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section id="dashboard">
+  <div class="wrap">
+    <div class="eyebrow">06 · The command center</div>
+    <h2 class="sec">Control dashboard</h2>
+    <p class="lead">The project owner's overview: the operating model, who is accountable for what, and the cadence that keeps B Corp from slipping down the to-do list, the single biggest reason the process stalls.</p>
+
+    <div class="callout">
+      <div class="label">The operating model, one beekeeper and one B team</div>
+      <p>A single accountable <strong>coordinator</strong> (the "beekeeper," at least 4h/week) drives the process, reporting to a named <strong>senior sponsor</strong> at leadership level, supported by a cross-functional <strong>B team</strong> of 4 core people, who draw in colleagues across HR, Finance, Operations, Legal and Commercial as needed. The coordinator keeps momentum; the B team holds the evidence; the sponsor unlocks cross-team asks.</p>
+    </div>
+
+    <h3>Ownership matrix</h3>
+    <p>R is Responsible (does the work), A is Accountable (owns the outcome), C is Consulted, I is Informed.</p>
+    <table class="raci">
+      <thead><tr><th>Work item</th><th>Sponsor</th><th>Coordinator</th><th>B team</th><th>Legal/Notary</th><th>Marketing</th></tr></thead>
+      <tbody>
+        <tr><td>Shared "why" and business case</td><td class="A">A</td><td class="R">R</td><td class="C">C</td><td class="I">I</td><td class="I">I</td></tr>
+        <tr><td>Self-assessment, 7 Impact Topics</td><td class="I">I</td><td class="A">A</td><td class="R">R</td><td class="C">C</td><td class="I">I</td></tr>
+        <tr><td>Statute amendment, governance</td><td class="A">A</td><td class="C">C</td><td class="I">I</td><td class="R">R</td><td class="I">I</td></tr>
+        <tr><td>Evidence and policy gap closure</td><td class="I">I</td><td class="A">A</td><td class="R">R</td><td class="C">C</td><td class="I">I</td></tr>
+        <tr><td>Audit submission</td><td class="C">C</td><td class="R">R</td><td class="C">C</td><td class="I">I</td><td class="I">I</td></tr>
+        <tr><td>Brand activation, post-cert</td><td class="C">C</td><td class="C">C</td><td class="I">I</td><td class="I">I</td><td class="R">R</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <h4 style="font-family:var(--fd);color:var(--primary);font-size:17px;margin-bottom:6px">Cadence</h4>
+        <ul style="list-style:none;margin:0;font-size:14px;color:var(--ink-soft)">
+          <li>• <strong>Bi-weekly progress meeting</strong>, B team: status, blockers, next evidence</li>
+          <li>• <strong>Monthly</strong>, sponsor check-in: unblock cross-team asks</li>
+          <li>• <strong>Quarterly</strong>, leadership update: progress against the roadmap</li>
+          <li>• <strong>30 days before submission</strong>, a full documentation audit</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="font-family:var(--fd);color:var(--primary);font-size:17px;margin-bottom:6px">Where progress lives</h4>
+        <p style="margin:0;font-size:14px">The coordinator tracks three live numbers, pulled from this playbook:</p>
+        <ul style="list-style:none;margin:8px 0 0;font-size:14px;color:var(--ink-soft)">
+          <li>• <strong>Foundations</strong>, the readiness diagnostic percentage</li>
+          <li>• <strong>Evidence</strong>, items "in place" in the evidence hub</li>
+          <li>• <strong>Activation</strong>, the brand-activation percentage</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="label">Guardrail</div>
+      <p>Do not use B Corp or "certified" language in any public or client-facing material until B Lab confirmation completes. Before then, describe initiatives as <strong>active commitments</strong>, not achievements. Over-claiming early is the fastest way to trigger greenwashing risk.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal-scrim" id="modalScrim"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<script>
+/* ============================================================
+   CONTENT DATA - EDIT HERE.
+   ============================================================ */
+
+const READY=[
+ {cat:"Strategic intent",items:[
+  {id:"si1",t:"Leadership has a real reason for doing B Corp, beyond the logo.",
+   why:["B Corp is a 1 to 2 year commitment; without a genuine reason, momentum fades fast.","Fewer than 10% of companies that start actually finish, mostly because the why was never strong enough.","Starting for marketing or financial reasons alone tends to fail."],
+   gather:"A few clear sentences from the CEO on why People21 wants this, captured anywhere: a doc, an email, or a slide.",
+   enough:"You can point to a few sentences stating why People21 wants B Corp; the CEO has seen them and agrees; they mention 2 to 3 things People21 hopes B Corp will help with. Wanting only the logo is not enough.",
+   next:"Who: coordinator and CEO. Have a 30 to 60 minute conversation with the CEO on why People21 actually wants this. Write it in plain words, then send it back so the CEO confirms it. Save: a short note with the agreed why plus 2 to 3 hoped-for outcomes."},
+  {id:"si2",t:"B Corp connects to People21's wider strategy, not just marketing.",
+   why:["Certifications that float above strategy get dropped when priorities shift.","B Corp works best as a snapshot within a broader sustainability or ESG direction.","Marketing-only mentions rarely survive a change of person or team."],
+   gather:"Where B Corp, or its ideas (sustainability, fair work, governance), already shows up in People21's planning, and where it logically should be added.",
+   enough:"B Corp or its ideas appear at least once in strategy material from the last 12 months: a strategy deck, business plan, leadership update or board pack. Marketing-only mentions are a soft start, not enough alone.",
+   next:"Who: coordinator, with CEO input. Read the latest strategy deck, mission statement and recent leadership update; note where B Corp ideas appear and where they should be added. Save: a short note recording what was found and where it could go."},
+ ]},
+ {cat:"Leadership and ownership",items:[
+  {id:"lo1",t:"Someone senior has visibly said they will back this.",
+   why:["A named sponsor at leadership level is what makes cross-team asks land; without one, requests for data or time get ignored.","Keeping it inside the leadership team, uncommunicated, means the organisation hasn't really backed it.","Visible senior support gives the coordinator standing to pull people in."],
+   gather:"A senior person (CEO or owner) who has publicly said they support B Corp, and a way staff outside the leadership team can know.",
+   enough:"One named senior person has stated publicly within People21, in leadership-meeting minutes, an internal email, or an all-staff message, that they support B Corp and are accountable. A verbal leadership-only agreement that no one else heard is not enough yet.",
+   next:"Who: CEO. Formally agree the sponsor at the next leadership meeting. Then share a short note with all staff that People21 is exploring B Corp and who is leading it. Save: the meeting note and the announcement."},
+  {id:"lo2",t:"One person owns the day-to-day work, with real time to do it.",
+   why:["Without a single named owner, the work spreads too thin and quietly stalls.","One person isn't always enough by verification; expect to add a second then.","This is often a good growth opportunity for a younger, motivated employee."],
+   gather:"The name of one owner, and an email from their manager confirming about 4h/week.",
+   enough:"One named coordinator (informal is fine), at least 4h/week carved out for 12 to 18 months, confirmed by their manager by email. Less than 4h/week counts as partly in place.",
+   next:"Who: HR Director or CEO. Pick someone, ideally a motivated employee given real ownership, tell their manager they will need about 4h/week, and get email confirmation, which serves as the role description. Save: the manager's confirmation email."},
+ ]},
+ {cat:"Capacity and coordination",items:[
+  {id:"cc1",t:"There is enough internal time for the next 18 months.",
+   why:["B Corp typically needs 200 to 300 internal hours across 18 months.","Many start lean and scale toward verification, which is fine, but plan for it.","Capacity is the single most underestimated factor."],
+   gather:"A simple plan of who is helping and how many hours per month, with each manager confirming it is realistic.",
+   enough:"A one-page table covering coordinator (4h/week), sponsor (1 to 2h/month), and HR, Finance and Operations contributors (about 2h/month each); leadership has seen it and says it is doable. No plan counts as not in place.",
+   next:"Who: coordinator. List who is helping, what they will do, and rough hours per month; walk it through with each manager. Save: a one-page capacity overview."},
+  {id:"cc2",t:"HR, Finance and Operations are willing to help.",
+   why:["The process touches procurement, HR, finance, legal and operations; no single team covers it alone.","The B team model, ambassadors across functions, is what successful organisations use.","Without cross-functional input, gaps stay hidden until the audit."],
+   gather:"Confirmation from one person each in HR, Finance and Operations that they will help, with rough hours per month.",
+   enough:"One person each from HR, Finance and Operations has said they will help (by email, chat or a simple list), each with a rough time commitment such as 1 to 2h/month. A yes from only one or two functions counts as partly in place.",
+   next:"Who: coordinator. Have a 30 minute conversation with one person each in HR, Finance and Operations: are you in, and roughly how much time can you give? Save: a simple list of name, willing, and hours per month."},
+ ]},
+ {cat:"Policies and documentation",items:[
+  {id:"pd1",t:"The main HR and operational policies exist in writing, and aren't ancient.",
+   why:["Informal practices don't count; auditors can only credit what is on paper.","Most organisations do the right things, they just haven't written them down.","This is often more an admin task than a real change in practice."],
+   gather:"A quick map of People21's main policies: what exists, when last updated, and where staff find them.",
+   enough:"These exist as written, staff-accessible documents, updated in the last roughly 2 years: employee handbook or HR policy, code of conduct, RI&E (the Dutch health and safety inventory), anti-discrimination or equal opportunity, and data privacy. Older than 2 years or missing counts as partly.",
+   next:"Who: HR Director, or the coordinator with HR. Go through SharePoint or the shared drive; for each of the 5 policies note whether it exists, when it was last updated, and where it lives. Save: a table of policy, last updated, and location."},
+  {id:"pd2",t:"People21 can prove what it says it does.",
+   why:["The gap between what SMEs say and what they can show on paper is the most common obstacle.","Pulling the proof together can surface useful things, such as a salary review.","Worth building the proof-keeping habit now, before the assessment."],
+   gather:"Proof for a sample of 5 external claims: a doc, screenshot, system record or signed agreement.",
+   enough:"Pick 5 random external claims (website, pitch, employer-branding posts). For at least 4 of 5 you can find documentary proof from the last 12 months. Fewer than 4 of 5 counts as partly.",
+   next:"Who: coordinator and HR. Pull 5 typical claims; for each, find proof. Save: a 5-row table of claim, proof found yes or no, type, and where it lives."},
+ ]},
+ {cat:"Worker-related readiness",items:[
+  {id:"wr1",t:"Worker pay, hours and feedback can be pulled when needed.",
+   why:["For a staffing agency, how workers are treated sits at the heart of the Fair Work Impact Topic, where most assessment weight falls.","Living-wage benchmarking is increasingly scrutinised under V2.","A common stall point: no one is named to actually pull the data."],
+   gather:"Where worker pay, hours and conditions, and feedback are tracked, and who owns each system.",
+   enough:"If asked tomorrow, People21 could pull within 2 working days: an anonymised pay overview against the relevant CAO benchmark; records of hours and conditions per assignment; and proof that a worker-feedback channel was used in the last 6 months. Any one missing counts as partly.",
+   next:"Who: HR and Operations. Sit together for about an hour; walk through where each kind of worker data lives, which system, which file, and who owns it. Save: a one-page worker-data map."},
+  {id:"wr2",t:"Worker safety and fair-treatment policies exist in writing.",
+   why:["B Corp specifically checks how temporary workers are treated under Dutch staffing law (WAADI and WAB), sector weight People21 can't skip.","Practical things can surface, such as a missing breastfeeding room that then needs implementing.","For a staffing agency, this area carries more scrutiny than most."],
+   gather:"Written, current versions of the worker safety and fair-treatment policies, and where staff find each.",
+   enough:"Each exists in writing, current and accessible: the RI&E (Dutch Arbo law); a clear way to report unsafe conditions; an anti-harassment and discrimination policy with a named contact; and fair treatment of temporary workers under WAADI and WAB. Any one missing counts as partly.",
+   next:"Who: HR Director. Go through these 4 policies; for each note whether it exists, when it was last updated, and where it lives. Save: a one-page worker-policy status overview."},
+ ]},
+ {cat:"Business case and timing",items:[
+  {id:"bc1",t:"There is a realistic picture of cost, time and expected gain.",
+   why:["If the business case isn't solid, better not to start; the process won't sustain on vague intent.","For a B2B firm, the strongest angle is client retention plus supporting clients' own CSRD reporting.","Investor and banking relationships are a real lever; financing conditions are sometimes tied to B Corp."],
+   gather:"A short doc covering cost, timeline, expected benefits and ownership, that leadership has seen.",
+   enough:"A 1 to 2 page (or few-slide) business case covering all four: costs (B Lab fees, internal time, any external help); a realistic timeline (12 to 24 months); 3 specific expected benefits and how to measure them; and who runs it (sponsor and coordinator). Leadership has seen it. Missing any of the four counts as partly.",
+   next:"Who: sponsor and coordinator. Draft it, walk leadership through it, refine, and land on an agreed version. The Roadmap and resources section gives sourced figures to build on. Save: the agreed business case."},
+  {id:"bc2",t:"The next 12 to 18 months are stable enough to commit.",
+   why:["Starting during major turbulence rarely works; the process needs bandwidth.","Certified firms have dropped recertification after big disruptions such as a merger or leadership change.","The verification peak, roughly months 9 to 15, is the highest-demand window; plan for it."],
+   gather:"An honest read on what else is happening in the next 12 to 18 months: restructures, mergers, leadership changes, system migrations.",
+   enough:"Leadership has confirmed no major restructure, merger or leadership change is coming that would derail this; if one or two known events exist (for example a new CFO or a CRM migration), each has a plan for how B Corp continues. Multiple known disruptions count as not in place, since it is better to wait.",
+   next:"Who: CEO and sponsor. Hold a 30 minute review of known events for the next 18 months; decide green, yellow (with mitigations), or wait. Save: a short go-or-wait note."},
+ ]},
+];
+
+const ROAD=[
+ {p:0,name:"Pre-readiness diagnostic",when:"Now, mid-2026",time:"This tool",cost:"0 euros",
+  what:["Complete the readiness diagnostic above and validate statuses with the team","Close the top 3 priorities: the shared why, a named coordinator and sponsor, and the business case"],
+  deliverable:"A validated diagnostic and a go or no-go recommendation",who:"Coordinator, sponsor, CEO",risk:"Skipping this and starting on intuition, the most common cause of stalling."},
+ {p:1,name:"Decision and setup",when:"Phase 01",time:"2 to 4 weeks",cost:"0 euros",
+  what:["Final leadership go or no-go after the diagnostic","Confirm sponsor and coordinator with allocated time and budget","Register the free account on the B Impact platform","Self-identify ECGT applicability, likely no for B2B-only People21"],
+  deliverable:"B Impact account live; signed internal mandate",who:"Sponsor, coordinator, CEO",risk:"Soft commitment without protected time, so the project never gets real hours."},
+ {p:2,name:"Foundation requirements and risk profile",when:"Phase 02",time:"4 to 8 weeks",cost:"0 euros",
+  what:["Complete the Risk Profile Tool in the platform","Review the Foundation Requirements (eligibility, transparency, legal)","Generate the tailored sub-requirements list, by size, sector and geography"],
+  deliverable:"Foundation review complete; sub-requirements list locked",who:"Coordinator, Legal, HR",risk:"Misreading scope. Confirm entity scope and sector classification with B Lab Europe.",
+  tips:["Contact B Lab Europe's Benelux team early. They confirm your size band, sector classification and entity scope, and these determine which sub-requirements apply.","Complete the Risk Profile Tool honestly. It tailors your requirements, so an optimistic answer only creates rework later.","Treat the Foundation Requirements as real eligibility gates, not a formality: legal form, transparency, and controversial-industry screens.","For a staffing agency, clarify how workers are counted: placed temporary workers versus HQ staff. This drives both your fee band and your Fair Work scope."]},
+ {p:3,name:"Self-assessment against V2",when:"Phase 03",time:"3 to 6 months",cost:"About 100 internal hours (loaded cost varies)",
+  what:["Honest self-assessment against the 7 Impact Topics: Purpose and Stakeholder Governance, Climate Action, Human Rights, Fair Work (most weight for People21), Environmental Stewardship and Circularity, JEDI, and Government Affairs and Collective Action","Cross-functional workshops; data gathering per Impact Topic"],
+  deliverable:"Completed self-assessment and a gap list",who:"The 4-person B team, drawing in colleagues across HR, finance, ops, legal and commercial",risk:"Optimistic self-scoring. Apply the evidence bar, don't score on intuition.",
+  tips:["Gathering and creating the documents for the assessment takes about 100 hours on average for an SME without ESG data software. Plan the calendar around that, not just the 1 to 3 hours to fill the assessment itself.","Run the assessment topic by topic with the department that owns the evidence, rather than one person guessing across all topics.","Start with Fair Work. It carries the most weight for a staffing agency and is where People21's strongest and most-scrutinised evidence sits.","Keep a running gap list as you go; it becomes the input for Phase 4."]},
+ {p:4,name:"Gap closure and evidence building",when:"Phase 04, most variable",time:"3 to 12 months",cost:"Notary about 500 to 1,000 euros; internal time; optional external policy support",
+  what:["Develop or update missing policies. Formalising existing informal practice is usually the single biggest task","Gather documentation, evidence and data exports","Legal requirement: amend the articles of association. A Dutch B.V. needs a notary to embed stakeholder governance","Implement governance and monitoring routines"],
+  deliverable:"All Year 0 sub-requirements met with evidence; legal amendment filed",who:"Full B team, legal counsel, notary",risk:"Underestimating the documentation load and the notary lead-time.",
+  tips:["The statute amendment has a lead-time of several weeks and needs a notarial deed, then registration with the KvK. Brief the notary early, in parallel with the documentation work.","Notary cost for a statutenwijziging is typically about 500 to 1,000 euros, plus about 50 euros KvK and optional legal advisory, not the higher figures sometimes quoted.","Most policies already exist as practice. The work is writing them down, dating them, and pairing each with one piece of proof that it is followed.","Tackle the procurement and supplier evidence first within this phase. It is the biggest gap and the slowest to collect from third parties."]},
+ {p:5,name:"Submission and third-party audit",when:"Phase 05",time:"3 to 6 months",cost:"Submission fee 250 to 750 euros; Year 0 audit fee by size",
+  what:["Submit the self-assessment via the platform; a one-time submission fee applies","B Lab assigns an independent, accredited assurance provider","Verification confirmation typically within about 10 days; audit within about 30 days","The audit report identifies major and minor non-conformities"],
+  deliverable:"Audit report",who:"Coordinator (intensive), sponsor, evidence providers",risk:"Extended queue wait times. Contact B Lab Europe early about the 2026 queue.",
+  tips:["Submission fee under V2 is tiered by revenue: 250 euros under 5M, 500 euros from 5 to 50M, 750 euros from 50 to 100M.","The Year 0 baseline audit fee runs from about 1,500 euros (micro) to 5,500 euros (medium), set by an independent provider. B Lab Europe is absorbing this for micro to medium companies during the 2026 transition; confirm whether that applies to first-time applicants.","Small and medium companies should expect roughly 6 to 8 months for verification overall.","Run the documentation audit 30 days before submission so nothing is missing when the assessor arrives."]},
+ {p:6,name:"Corrective actions and certification",when:"Phase 06",time:"1 to 3 months",cost:"Annual certification fee, by revenue band",
+  what:["Address all major non-conformities; typically 3 to 6 months is allowed","Document evidence and re-submit","Sign the B Corp Agreement and pay the annual certification fee","Logo use is licensed and governed by the B Corp Brand Book"],
+  deliverable:"Certified B Corp; listed on bcorporation.net",who:"Coordinator, sponsor",risk:"Treating certification as the finish line. Recertification recurs every 3 years.",
+  tips:["The annual certification fee for mature markets including the Netherlands starts at 2,000 euros for revenue under about 2.5M and scales with revenue. Confirm People21's exact band.","Only after confirmation can People21 use the certified B Corp logo and language publicly. Until then, talk about active commitments, not achievements.","Plan the recertification rhythm now: escalating sub-requirements at Year 3 and Year 5, with surveillance audits in between."]},
+];
+
+const DEPTS=[
+ {ic:"HR",name:"HR and Legal",role:"Owner: HR Director and Legal",urg:"hi",
+  topics:["Fair Work","Human Rights","Purpose and Governance","JEDI"],
+  requires:"The heaviest workstream. Worker treatment, contracts, policies, employee data and the legal and governance changes, including the articles-of-association amendment, all sit here.",
+  strength:"Lots of good practice already happens day to day.",
+  gap:"Practice is often informal. Onboarding and offboarding, salary scales, reviews, exit interviews and the handbook need formalising and dating as evidence.",
+  actions:["Run an HR policy gap review against the 5 core policies","Convert the top informal practices into short written policy","Build the anonymised pay-versus-CAO overview and the worker-data map","Brief Legal and the notary on the statute amendment early"],
+  evidence:"Handbook, code of conduct, RI&E, anti-discrimination policy, data privacy, pay-versus-CAO overview, WAADI and WAB fair-treatment policy."},
+ {ic:"P",name:"Procurement and Suppliers",role:"Owner: Procurement lead",urg:"hi",
+  topics:["Environmental Stewardship","Human Rights","Climate Action"],
+  requires:"Supplier selection criteria, a code of conduct and due diligence, plus environmental data from the supply chain.",
+  strength:"Supplier relationships and spend data exist.",
+  gap:"No formal supplier sustainability criteria; due diligence isn't systematic; supplier environmental data is largely missing. This is the single biggest evidence gap.",
+  actions:["Draft supplier sustainability and code-of-conduct criteria","Set up a simple due-diligence form for top suppliers","Start collecting supplier environmental data"],
+  evidence:"Supplier list, supplier code of conduct, due-diligence records, spend categories."},
+ {ic:"F",name:"Finance",role:"Owner: Finance lead",urg:"med",
+  topics:["Purpose and Governance","Government Affairs"],
+  requires:"The financial and business data that underpins many assessment answers, plus the reporting rhythm to keep it current.",
+  strength:"Financial and business data is relatively accessible.",
+  gap:"Cost categories aren't aligned to B Corp needs; there is no recurring reporting cadence for B Corp evidence; data is fragmented across systems and entities.",
+  actions:["Confirm which B Corp figures Finance can already report","Align cost categories to assessment needs","Set a recurring reporting rhythm; map fragmented data sources"],
+  evidence:"P&L, supplier spend, wages, office costs, monthly reporting."},
+ {ic:"H",name:"Housing and Facilities (Stay21)",role:"Owner: Facilities and Stay21 lead",urg:"med",
+  topics:["Climate Action","Environmental Stewardship"],
+  requires:"Environmental and worker-housing evidence: utilities, energy, waste, audits and maintenance.",
+  strength:"House audits and certification processes such as SNF already exist.",
+  gap:"Utilities and energy data isn't centralised; waste and maintenance records aren't standardised as proof.",
+  actions:["Centralise utilities and energy data","Standardise house-audit and maintenance records","Map housing compliance evidence"],
+  evidence:"House audits, SNF certification, utilities and energy data, maintenance and waste records."},
+ {ic:"O",name:"Operations and Client",role:"Owner: Operations lead",urg:"med",
+  topics:["Fair Work","Human Rights"],
+  requires:"How temporary workers are onboarded and treated at clients, and service-delivery compliance.",
+  strength:"Service procedures and client processes are established.",
+  gap:"Worker-experience-at-client evidence is thin; foreign-office practices vary.",
+  actions:["Document temporary-worker onboarding and experience","Align client-facing compliance evidence","Check consistency across offices"],
+  evidence:"Onboarding procedures, client requirements, service-delivery records."},
+ {ic:"M",name:"Marketing and Employer Brand",role:"Owner: Marketing lead",urg:"lo",
+  topics:["Government Affairs and Collective Action"],
+  requires:"How B Corp is explained and positioned, internally first, then to candidates. It activates mainly post-certification (see Brand activation).",
+  strength:"Channels and brand presence exist.",
+  gap:"Low B Corp awareness internally and externally; no plain-language explanation of what B Corp means for People21.",
+  actions:["Prepare internal storytelling on what makes People21 B Corp-worthy","Plan candidate-journey visibility for after certification","Coordinate with the brand-activation pillars"],
+  evidence:"Brand assets, careers content, internal communication plan."},
+];
+
+const EVID=[
+ {item:"Employee handbook or HR policy",dept:"HR",topic:"Fair Work",enough:"Exists in writing, accessible to staff, updated in the last roughly 2 years.",guide:"HR locates it in SharePoint or the shared drive, checks the last-updated date, and refreshes it if older than 2 years.",where:"HR system / SharePoint"},
+ {item:"Code of conduct",dept:"HR",topic:"Purpose and Governance",enough:"Written, current, staff-accessible; covers ethical-conduct expectations.",guide:"Confirm it exists and is current; if missing, adapt a standard template to People21 and have leadership approve it.",where:"HR system"},
+ {item:"RI&E (Dutch health and safety inventory)",dept:"HR",topic:"Human Rights",enough:"A current RI&E on file, as required by Dutch Arbo law.",guide:"The RI&E (Risico-Inventarisatie en -Evaluatie) is the legally required assessment of workplace health and safety risks, with an action plan to address them. HR and Facilities confirm it is up to date and schedule a review if it has lapsed. People21 needs this regardless of B Corp, so it is low effort and high value to confirm first.",where:"HR / Facilities"},
+ {item:"Anti-discrimination and equal-opportunity policy",dept:"HR",topic:"JEDI",enough:"Written, current, with a named contact person for reports.",guide:"Confirm a named contact exists; if not, assign one and state it in the policy.",where:"HR system"},
+ {item:"Data privacy policy",dept:"HR",topic:"Purpose and Governance",enough:"Written, current, GDPR-aligned and accessible.",guide:"Confirm currency with Legal and note where staff can find it.",where:"HR / Legal"},
+ {item:"Anonymised pay overview versus CAO benchmark",dept:"HR",topic:"Fair Work",enough:"Can be pulled within 2 working days; shows pay against the relevant CAO and living-wage benchmark.",guide:"HR builds an anonymised pay overview against the CAO benchmark. This is high-weight Fair Work evidence and is increasingly scrutinised under V2.",where:"HR / payroll system"},
+ {item:"Working hours and conditions per assignment",dept:"OPS",topic:"Fair Work",enough:"Records exist per assignment and can be retrieved on request.",guide:"Operations names the system and owner and confirms records can be pulled within 2 days.",where:"Operations system"},
+ {item:"Worker feedback channel, used in the last 6 months",dept:"OPS",topic:"Fair Work",enough:"Proof that at least one worker-feedback channel was actually used in the last 6 months.",guide:"Pull evidence of a recent survey or feedback round; if there is none, run one and store the results.",where:"HR / Operations"},
+ {item:"WAADI and WAB fair-treatment policy",dept:"HR",topic:"Human Rights",enough:"A written, current policy on the fair treatment of temporary workers under Dutch staffing law.",guide:"WAADI (the law on placement of labour) and WAB (the Balanced Labour Market Act) set out how temporary workers must be treated, including equal pay and conditions. This is sector-specific and high-scrutiny for a staffing agency, so confirm with Legal that the policy exists, reflects current law, and is applied in practice.",where:"HR / Legal"},
+ {item:"Supplier code of conduct and sustainability criteria",dept:"PROC",topic:"Environmental Stewardship",enough:"A written code or set of criteria suppliers are expected to meet.",guide:"Procurement drafts criteria and issues them to top-tier suppliers. This is a known major gap, so start early.",where:"Procurement records"},
+ {item:"Supplier due-diligence records",dept:"PROC",topic:"Human Rights",enough:"A simple, repeatable due-diligence record for key suppliers.",guide:"Set up a one-page due-diligence form and complete it for the top suppliers first.",where:"Procurement records"},
+ {item:"Environmental, utilities and energy data",dept:"FAC",topic:"Climate Action",enough:"Baseline facility energy bills and material and waste records, centralised.",guide:"Facilities aggregates baseline energy bills and disposal records into one place.",where:"Facilities system"},
+ {item:"Finance reporting pack",dept:"FIN",topic:"Purpose and Governance",enough:"Revenue, supplier spend, wages and office costs retrievable on a recurring basis.",guide:"Finance confirms which figures are reportable and sets a recurring rhythm, flagging any manual Excel merging across entities.",where:"Accounting system"},
+ {item:"Articles of association amendment, stakeholder governance",dept:"LEG",topic:"Purpose and Governance",enough:"Statute amended via a notary to embed stakeholder governance, a V2 legal requirement for a Dutch B.V.",guide:"Legal briefs a notary early. This has a lead-time of several weeks and is a hard requirement, not optional.",where:"Legal / notary"},
+ {item:"Proof-for-claims library",dept:"HR",topic:"Purpose and Governance",enough:"Documentary proof from the last 12 months for at least 4 of 5 sampled external claims.",guide:"Sample 5 external claims, find proof for each, and start the habit of keeping proof for public claims now.",where:"Shared evidence repository"},
+ {item:"Business case and capacity plan",dept:"FIN",topic:"Purpose and Governance",enough:"A 1 to 2 page business case (cost, timeline, 3 measurable benefits, ownership) plus a one-page capacity plan, both leadership-approved.",guide:"Sponsor and coordinator draft both, walk leadership through them, and store the agreed versions.",where:"B team space"},
+];
+const EV_FILTERS=[["all","All"],["HR","HR and Legal"],["LEG","Legal"],["PROC","Procurement"],["FIN","Finance"],["FAC","Facilities"],["OPS","Operations"]];
+const DEPT_LABEL={HR:"HR and Legal",LEG:"Legal",PROC:"Procurement",FIN:"Finance",FAC:"Facilities",OPS:"Operations"};
+
+const PILLARS=[
+ {n:1,title:"Make the term visible and consistent",rationale:"Once certified, make B Corp present in the right candidate-facing places, expressed consistently, and sustained over time.",actions:[
+  {phase:"now",title:"Draft the B Corp explainer page",what:"A short page on what B Corp is, why People21 pursues it, and what it means for candidates and employees.",output:"Draft web copy and planned careers-page placement.",done:"Text approved, stored in the playbook, and its careers-page location decided."},
+  {phase:"now",title:"Decide where B Corp appears on the careers page",what:"Choose the specific location and treatment: a banner, a dedicated section, or a navigation link.",output:"A documented placement decision (a note or a simple wireframe).",done:"Placement agreed with marketing and comms and stored."},
+  {phase:"cert",title:"Create the standard B Corp sentence for job ads",what:"Agree one reusable sentence that introduces B Corp briefly and consistently in every vacancy, stating that People21 is a certified B Corp and what that verifies about how it treats people, suppliers and community.",output:"An approved sentence and its position in the job-ad template.",done:"Approved, built into the template, and used in all new postings."},
+  {phase:"cert",title:"Prepare the launch and ongoing content rhythm",what:"A concentrated launch push (website, LinkedIn, internal) plus a lighter ongoing rhythm so visibility doesn't fade.",output:"A launch plan and an ongoing content calendar with a named owner.",done:"Both documented, owner named, posts scheduled."},
+ ]},
+ {n:2,title:"Explain what B Corp means for People21",rationale:"Don't assume candidates know the term. Translate it into plain language and into People21's own context.",actions:[
+  {phase:"now",title:"Create one plain-language B Corp definition",what:"A single jargon-free sentence defining B Corp through how the company treats people, suppliers and community. Test it on a non-expert.",output:"An approved one-sentence definition.",done:"Approved, stored, and reused everywhere."},
+  {phase:"now",title:"Create the People21-specific explanation",what:"Two or three short statements linking B Corp to responsible employment, fair and transparent policies, and stakeholder trust.",output:"A short statement of what B Corp means for People21.",done:"Approved, stored, and reused across channels."},
+  {phase:"now",title:"Create a short candidate-facing FAQ",what:"Answer the 5 to 8 most likely candidate questions about B Corp in plain language.",output:"A candidate-facing B Corp FAQ.",done:"Approved, stored, and available to candidates."},
+  {phase:"now",title:"Create the internal version for employees and recruiters",what:"Adapt the candidate explanation into an internal version.",output:"An internal explainer (a one-pager or a short video).",done:"Approved, stored, and shared internally."},
+ ]},
+ {n:3,title:"Start internally before going externally",rationale:"Build internal understanding first so external claims match internal reality. Employees should recognise the message before candidates see it.",actions:[
+  {phase:"now",title:"Prepare the internal awareness message",what:"The message leadership uses to introduce B Corp internally: what it is, why People21 pursued it, and what employees can expect.",output:"An approved leadership message and a delivery plan.",done:"Approved, owned by a named leader, and scheduled."},
+  {phase:"now",title:"Create the employee-facing explanation",what:"A short, employee-friendly explainer on what B Corp is and why it matters for People21's people.",output:"An employee explainer (a one-pager or intranet post).",done:"Approved, stored, and on the relevant internal channel."},
+  {phase:"now",title:"Collect internal proof points",what:"Gather real, evidence-backed examples that prove the B Corp claim: policies, wellbeing, supplier and housing standards, documented improvements.",output:"A maintained list of internal proof points.",done:"Approved, stored, and updated as new examples emerge."},
+  {phase:"cert",title:"Prepare referral and social snippets",what:"A small set of approved, accurate snippets employees can use without overclaiming.",output:"Approved referral and social snippets.",done:"Approved, stored, and shared after certification."},
+ ]},
+ {n:4,title:"Connect B Corp to the EVP",rationale:"Make B Corp one proof point within the wider employer value proposition, not the whole EVP. Tailor it to HQ talent and to different segments.",actions:[
+  {phase:"now",title:"Map B Corp to existing EVP themes",what:"Map each EVP theme against B Corp, marking where it provides proof and where it doesn't fit.",output:"A mapping that positions B Corp as one proof pillar.",done:"Reviewed, approved, and stored."},
+  {phase:"now",title:"Define how B Corp supports responsible employment",what:"Articulate the specific link between B Corp and People21's fair-employment commitments.",output:"A positioning statement on B Corp and responsible employment.",done:"Approved, stored, and reused in EVP communication."},
+  {phase:"now",title:"Create candidate-friendly messaging for HQ talent",what:"Translate the EVP-and-B-Corp positioning into clear messaging for internal HQ talent.",output:"A short messaging guide for HQ talent.",done:"Approved, stored, and used in HQ candidate communication."},
+  {phase:"now",title:"Decide messages by segment",what:"Differentiate the message. Junior and values-aligned candidates respond more to purpose; senior candidates weigh impact and influence differently.",output:"Segment notes for junior, senior, and values-driven candidates.",done:"Approved and stored with the HQ guide."},
+ ]},
+ {n:5,title:"Embed B Corp into recruitment touchpoints",rationale:"Operationalise it across the journey: application, recruiter calls, interviews, onboarding and follow-up.",actions:[
+  {phase:"now",title:"Add a B Corp or values prompt to the application",what:"One question that surfaces motivation and values fit, for example asking what draws the candidate to a responsible, purpose-driven employer. It acts as a soft triage.",output:"An approved question and its position in the form.",done:"Approved, built into the form, and live in the process."},
+  {phase:"cert",title:"Prepare recruiter talking points",what:"A short set of talking points and an FAQ so recruiters can raise B Corp naturally and answer common questions confidently.",output:"Recruiter talking points and a one-page FAQ.",done:"Approved, stored, and shared with recruiters after certification."},
+  {phase:"cert",title:"Add B Corp to interview and onboarding",what:"Give interviewers a light prompt, and add a B Corp moment to onboarding so new joiners hear the story early.",output:"An interview prompt and an onboarding touchpoint.",done:"Both built into the standard interview and onboarding flow."},
+  {phase:"ong",title:"Close the loop with candidate follow-up",what:"Reference B Corp appropriately in offers and candidate follow-up, keeping claims accurate.",output:"Updated offer and follow-up templates.",done:"Templates approved, stored, and in use."},
+ ]},
+];
+
+/* ============================================================
+   RENDER + STATE (in-memory)
+   ============================================================ */
+const STATE={ready:{},brand:{}};
+function statusButtons(group,id){return `<div class="statusbtns" data-group="${group}" data-id="${id}">
+  <button class="sbtn s-no" data-v="1">Not in place</button>
+  <button class="sbtn s-partly" data-v="2">Partly</button>
+  <button class="sbtn s-yes" data-v="3">In place</button></div>`;}
+
+const RMAP={};
+function renderReady(){
+ let h="";
+ READY.forEach((c,ci)=>{
+  h+=`<div class="cat"><div class="cat-head"><h3>${c.cat}</h3><span class="score" id="rcs-${ci}"></span></div><div class="cat-bar"><i id="rcb-${ci}"></i></div>`;
+  c.items.forEach(it=>{RMAP[it.id]={...it,cat:c.cat};
+   h+=`<div class="check"><div class="top"><div class="ttl">${it.t}</div>${statusButtons('ready',it.id)}</div><span class="more" data-open="${it.id}">What counts as "in place"</span></div>`;});
+  h+=`</div>`;});
+ document.getElementById('readyRoot').innerHTML=h;
+ document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openModal(el.dataset.open)));
+}
+function openModal(id){
+ const it=RMAP[id];
+ document.getElementById('modal').innerHTML=`
+  <div class="mhead"><div class="cat-label">${it.cat}</div><h3>${it.t}</h3><button class="mclose" id="mclose">✕</button></div>
+  <div class="mbody">
+    <div class="mblock"><b>Why this matters</b><ul>${it.why.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+    <div class="mblock"><b>What to gather</b><p>${it.gather}</p></div>
+    <div class="mblock enough"><b>✓ What's enough, the bar for "in place"</b><p>${it.enough}</p></div>
+    <div class="mblock next"><b>→ What to do next</b><p>${it.next}</p></div>
+  </div>`;
+ document.getElementById('modalScrim').classList.add('show');
+ document.getElementById('mclose').addEventListener('click',closeModal);
+}
+function closeModal(){document.getElementById('modalScrim').classList.remove('show');}
+document.getElementById('modalScrim').addEventListener('click',e=>{if(e.target.id==='modalScrim')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function updateReady(){
+ let tot=0,score=0;
+ READY.forEach((c,ci)=>{let ct=0,cs=0;c.items.forEach(it=>{const v=STATE.ready[it.id]||0;ct++;tot++;const w=v===3?1:v===2?.5:0;cs+=w;score+=w;});
+  const pct=Math.round(cs/ct*100);const b=document.getElementById('rcb-'+ci),s=document.getElementById('rcs-'+ci);if(b)b.style.width=pct+'%';if(s)s.textContent=pct+'% ready';});
+ const inPlace=READY.reduce((a,c)=>a+c.items.filter(it=>STATE.ready[it.id]===3).length,0);
+ const o=Math.round(score/tot*100);
+ document.getElementById('rPct').textContent=o+'%';document.getElementById('rBar').style.width=o+'%';
+ document.getElementById('rCount').textContent=inPlace+' of '+tot+' checkpoints in place';
+}
+
+function renderRoad(){
+ let h="";
+ ROAD.forEach((p,idx)=>{const tipHtml=p.tips?`<button class="tipbtn" data-tip="${idx}">Guidance and tips</button><div class="tips" id="tips-${idx}"><b>Guidance to move forward</b><ul>${p.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'';
+  h+=`<div class="phase ${p.p===0?'p0':''}"><div class="node">${p.p}</div>
+  <div class="phasecard"><div class="ph-head"><div style="flex:1"><div class="when">${p.when}</div><h4>${p.name}</h4></div><div class="tc">${p.time}<br>${p.cost}</div><span class="chev">▾</span></div>
+   <div class="ph-body"><ul>${p.what.map(w=>`<li>${w}</li>`).join('')}</ul>
+    <div class="ph-meta"><div class="m"><b>Deliverable</b><span>${p.deliverable}</span></div><div class="m"><b>Who</b><span>${p.who}</span></div></div>
+    <div class="risk"><b>Risk:</b> ${p.risk}</div>${tipHtml}</div></div></div>`;});
+ document.getElementById('roadRoot').innerHTML=h;
+ document.querySelectorAll('#roadRoot .ph-head').forEach(hd=>hd.addEventListener('click',()=>hd.closest('.phasecard').classList.toggle('open')));
+ document.querySelectorAll('#roadRoot .tipbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();document.getElementById('tips-'+b.dataset.tip).classList.toggle('show');}));
+ document.querySelector('#roadRoot .phasecard').classList.add('open');
+}
+
+function renderDepts(){
+ let h="";
+ DEPTS.forEach(d=>{h+=`<div class="dept"><div class="dept-head"><div class="ic">${d.ic}</div>
+   <div class="t"><h4>${d.name}</h4><div class="role">${d.role}</div></div>
+   <span class="urg ${d.urg}">${d.urg==='hi'?'High':d.urg==='med'?'Medium':'Lower'}</span><span class="chev">▾</span></div>
+  <div class="dept-body">
+    <div class="topics">${d.topics.map(t=>`<span class="topic">${t}</span>`).join('')}</div>
+    <div class="blk"><b>What B Corp requires here</b><p>${d.requires}</p></div>
+    <div class="row"><div class="blk"><b>Likely strength</b><p>${d.strength}</p></div><div class="blk"><b>Likely gap</b><p>${d.gap}</p></div></div>
+    <div class="row"><div class="blk"><b>First actions</b><ul>${d.actions.map(a=>`<li>${a}</li>`).join('')}</ul></div><div class="blk"><b>Evidence to gather</b><p>${d.evidence}</p></div></div>
+  </div></div>`;});
+ document.getElementById('deptRoot').innerHTML=h;
+ document.querySelectorAll('.dept-head').forEach(hd=>hd.addEventListener('click',()=>hd.closest('.dept').classList.toggle('open')));
+}
+
+let evFilter="all";
+function renderEvFilters(){
+ document.getElementById('evFilters').innerHTML=EV_FILTERS.map(f=>`<button class="fbtn ${f[0]==='all'?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');
+ document.querySelectorAll('#evFilters .fbtn').forEach(b=>b.addEventListener('click',()=>{evFilter=b.dataset.f;document.querySelectorAll('#evFilters .fbtn').forEach(x=>x.classList.toggle('on',x===b));renderEv();}));
+}
+function renderEv(){
+ const list=EVID.filter(e=>evFilter==='all'||e.dept===evFilter||(evFilter==='HR'&&e.dept==='LEG'));
+ document.getElementById('evRoot').innerHTML=list.map(e=>{const id='ev'+EVID.indexOf(e);
+  return `<div class="ev"><div class="etop"><h4>${e.item}</h4><span class="deptpill">${DEPT_LABEL[e.dept]||e.dept} · ${e.topic}</span></div>
+   <div class="egrid"><div class="erow"><b>✓ What's enough</b><span>${e.enough}</span></div><div class="erow"><b>→ What to do</b><span>${e.guide}</span></div></div>
+   <div class="where">Lives in: ${e.where}</div>${statusButtons('ev',id)}</div>`;}).join('');
+ wireStatusIn('#evRoot','ev');
+ document.querySelectorAll('#evRoot .sbtn.s-no').forEach(b=>b.textContent='Missing');
+ document.querySelectorAll('#evRoot .sbtn.s-partly').forEach(b=>b.textContent='Partial');
+ document.querySelectorAll('#evRoot .sbtn.s-yes').forEach(b=>b.textContent='Have it');
+}
+
+function renderPillars(){
+ let h="";
+ PILLARS.forEach((p,pi)=>{h+=`<div class="pillar"><div class="phead"><div class="pnum">${p.n}</div><div><h4>${p.title}</h4></div></div><p class="prat">${p.rationale}</p>`;
+  p.actions.forEach((a,ai)=>{const id='b'+pi+'_'+ai;const ph=a.phase==='now'?['now','Start now']:a.phase==='cert'?['cert','Once certified']:['ong','Ongoing'];
+   h+=`<div class="action"><div class="arow"><span class="phasepill ${ph[0]}">${ph[1]}</span>
+     <button class="atrig">${a.title}<span class="c">▾</span></button>${statusButtons('brand',id)}</div>
+    <div class="adetail"><p class="whatto"><b>What to do:</b> ${a.what}</p>
+     <div class="chips"><div class="chip out"><div class="cl">Practical output</div>${a.output}</div><div class="chip dn"><div class="cl">✓ In place when</div>${a.done}</div></div></div></div>`;});
+  h+=`</div>`;});
+ document.getElementById('pillarRoot').innerHTML=h;
+ document.querySelectorAll('#pillarRoot .atrig').forEach(t=>t.addEventListener('click',()=>t.closest('.action').classList.toggle('open')));
+}
+
+function wireStatusIn(sel,group){
+ document.querySelectorAll(sel+' .statusbtns[data-group="'+group+'"]').forEach(grp=>{
+  const id=grp.dataset.id;
+  grp.querySelectorAll('.sbtn').forEach(btn=>btn.addEventListener('click',()=>{
+    const v=+btn.dataset.v;const store=STATE[group]||(STATE[group]={});
+    store[id]=(store[id]===v?0:v);paint(grp,group,id);
+    if(group==='ready')updateReady(); if(group==='brand')updateBrand();
+  }));
+  paint(grp,group,id);
+ });
+}
+function paint(grp,group,id){const cur=(STATE[group]||{})[id]||0;grp.querySelectorAll('.sbtn').forEach(b=>b.dataset.on=(+b.dataset.v===cur));}
+function updateBrand(){
+ let tot=0,score=0,done=0;
+ PILLARS.forEach((p,pi)=>p.actions.forEach((a,ai)=>{const v=STATE.brand['b'+pi+'_'+ai]||0;tot++;const w=v===3?1:v===2?.5:0;score+=w;if(v===3)done++;}));
+ const o=Math.round(score/tot*100);
+ document.getElementById('bPct').textContent=o+'%';document.getElementById('bBar').style.width=o+'%';
+ document.getElementById('bCount').textContent=done+' in place of '+tot+' actions';
+}
+
+function wireNav(){
+ const sb=document.getElementById('sidebar'),scrim=document.getElementById('scrim');
+ document.getElementById('menuBtn').addEventListener('click',()=>{sb.classList.toggle('show');scrim.classList.toggle('show');});
+ scrim.addEventListener('click',()=>{sb.classList.remove('show');scrim.classList.remove('show');});
+ const links=[...document.querySelectorAll('.nav a')];
+ links.forEach(l=>l.addEventListener('click',()=>{sb.classList.remove('show');scrim.classList.remove('show');}));
+ const map={};links.forEach(l=>map[l.getAttribute('href').slice(1)]=l);
+ const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));if(map[e.target.id])map[e.target.id].classList.add('active');}});},{rootMargin:'-18% 0px -72% 0px'});
+ document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+}
+
+renderReady(); wireStatusIn('#readyRoot','ready'); updateReady();
+renderRoad(); renderDepts();
+renderEvFilters(); renderEv();
+renderPillars(); wireStatusIn('#pillarRoot','brand'); updateBrand();
+wireNav();
+</script>
+</body>
+</html>
